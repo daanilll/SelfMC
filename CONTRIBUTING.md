@@ -18,12 +18,12 @@
 
 Сборка:
 ```bash
-./build.sh
+sh ./gradlew jar
 ```
 
 Запуск:
 ```bash
-java -jar build/SelfMC.jar
+java -jar build/libs/SelfMC.jar
 ```
 
 ## Pull Request

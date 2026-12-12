@@ -24,8 +24,8 @@ SelfMC — лёгкий лаунчер Minecraft на Java.
 ## Сборка и запуск
 
 ```bash
-./build.sh
-java -jar build/SelfMC.jar
+sh ./gradlew jar
+java -jar build/libs/SelfMC.jar
 ```
 
 ## Установка (Arch Linux)

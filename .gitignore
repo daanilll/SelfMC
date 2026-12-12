@@ -1,4 +1,5 @@
 # Build outputs
+/.gradle/
 /build/
 /tmp/
 /out/
