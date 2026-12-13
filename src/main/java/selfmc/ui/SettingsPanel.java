@@ -20,16 +20,16 @@ public class SettingsPanel extends JPanel {
     private final JTextField javaPathField = Theme.textField();
     private final JTextField gameDirField = Theme.textField();
     private final JSpinner memorySpinner = new JSpinner(new SpinnerNumberModel(2048, 512, 32768, 256));
-    private final JCheckBox snapshotsBox = new JCheckBox(I18n.s("settings.show_snapshots"));
-    private final JCheckBox oldBox = new JCheckBox(I18n.s("settings.show_old"));
-    private final JCheckBox closeBox = new JCheckBox(I18n.s("settings.close_on_launch"));
-    private final JComboBox<I18n.Lang> langCombo = new JComboBox<>(I18n.Lang.values());
+    private final JCheckBox snapshotsBox = new JCheckBox(I18n.getLocale().get("settings.show_snapshots"));
+    private final JCheckBox oldBox = new JCheckBox(I18n.getLocale().get("settings.show_old"));
+    private final JCheckBox closeBox = new JCheckBox(I18n.getLocale().get("settings.close_on_launch"));
+    private final JComboBox<I18n.Locale> langCombo = new JComboBox<>(I18n.getAvailableLocalesArray());
 
     private javax.swing.Timer themeRefreshTimer;
     private final JLabel googleStatusLabel = Theme.label("", 13f, Theme.MUTED);
     private final JLabel googleEmailLabel = Theme.label("", 14f, Theme.TEXT);
-    private final JButton googleLoginBtn = Theme.primaryButton(I18n.s("settings.google_sign_in"));
-    private final JButton googleLogoutBtn = Theme.secondaryButton(I18n.s("settings.google_sign_out"));
+    private final JButton googleLoginBtn = Theme.primaryButton(I18n.getLocale().get("settings.google_sign_in"));
+    private final JButton googleLogoutBtn = Theme.secondaryButton(I18n.getLocale().get("settings.google_sign_out"));
 
     public SettingsPanel(AppConfig config, Runnable onChange, AuthService authService, CloudSyncService cloudSyncService) {
         this.config = config;
@@ -43,9 +43,9 @@ public class SettingsPanel extends JPanel {
         JPanel header = new JPanel();
         header.setOpaque(false);
         header.setLayout(new BoxLayout(header, BoxLayout.Y_AXIS));
-        JLabel title = Theme.title(I18n.s("settings.title"), 28f);
+        JLabel title = Theme.title(I18n.getLocale().get("settings.title"), 28f);
         title.setAlignmentX(Component.LEFT_ALIGNMENT);
-        JLabel sub = Theme.label(I18n.s("settings.subtitle"), 14f, Theme.MUTED);
+        JLabel sub = Theme.label(I18n.getLocale().get("settings.subtitle"), 14f, Theme.MUTED);
         sub.setAlignmentX(Component.LEFT_ALIGNMENT);
         header.add(title);
         header.add(Box.createVerticalStrut(6));
@@ -57,28 +57,28 @@ public class SettingsPanel extends JPanel {
         form.setLayout(new BoxLayout(form, BoxLayout.Y_AXIS));
         form.setBorder(new EmptyBorder(20, 0, 0, 0));
 
-        form.add(section(I18n.s("settings.game_folder")));
+        form.add(section(I18n.getLocale().get("settings.game_folder")));
         form.add(Box.createVerticalStrut(8));
-        form.add(rowWithBrowse(gameDirField, I18n.s("settings.game_folder_hint"), true));
+        form.add(rowWithBrowse(gameDirField, I18n.getLocale().get("settings.game_folder_hint"), true));
         form.add(Box.createVerticalStrut(18));
 
-        form.add(section(I18n.s("settings.java")));
+        form.add(section(I18n.getLocale().get("settings.java")));
         form.add(Box.createVerticalStrut(8));
-        form.add(rowWithBrowse(javaPathField, I18n.s("settings.java_hint"), false));
+        form.add(rowWithBrowse(javaPathField, I18n.getLocale().get("settings.java_hint"), false));
         form.add(Box.createVerticalStrut(18));
 
-        form.add(section(I18n.s("settings.ram")));
+        form.add(section(I18n.getLocale().get("settings.ram")));
         form.add(Box.createVerticalStrut(8));
         styleSpinner(memorySpinner);
         JPanel memRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
         memRow.setOpaque(false);
         memRow.setAlignmentX(Component.LEFT_ALIGNMENT);
         memRow.add(memorySpinner);
-        memRow.add(Theme.label(I18n.s("settings.ram_hint"), 13f, Theme.MUTED));
+        memRow.add(Theme.label(I18n.getLocale().get("settings.ram_hint"), 13f, Theme.MUTED));
         form.add(memRow);
         form.add(Box.createVerticalStrut(18));
 
-        form.add(section(I18n.s("settings.catalog")));
+        form.add(section(I18n.getLocale().get("settings.catalog")));
         form.add(Box.createVerticalStrut(8));
         styleCheck(snapshotsBox);
         styleCheck(oldBox);
@@ -94,9 +94,9 @@ public class SettingsPanel extends JPanel {
 
         form.add(Box.createVerticalStrut(18));
 
-        form.add(section(I18n.s("settings.language")));
+        form.add(section(I18n.getLocale().get("settings.language")));
         form.add(Box.createVerticalStrut(8));
-        JLabel langHint = Theme.label(I18n.s("settings.language_hint"), 12f, Theme.MUTED);
+        JLabel langHint = Theme.label(I18n.getLocale().get("settings.language_hint"), 12f, Theme.MUTED);
         langHint.setAlignmentX(Component.LEFT_ALIGNMENT);
         form.add(langHint);
         form.add(Box.createVerticalStrut(8));
@@ -109,9 +109,9 @@ public class SettingsPanel extends JPanel {
 
         form.add(Box.createVerticalStrut(18));
 
-        form.add(section(I18n.s("settings.theme")));
+        form.add(section(I18n.getLocale().get("settings.theme")));
         form.add(Box.createVerticalStrut(8));
-        JLabel themeHint = Theme.label(I18n.s("settings.theme_hint"), 12f, Theme.MUTED);
+        JLabel themeHint = Theme.label(I18n.getLocale().get("settings.theme_hint"), 12f, Theme.MUTED);
         themeHint.setAlignmentX(Component.LEFT_ALIGNMENT);
         form.add(themeHint);
         form.add(Box.createVerticalStrut(10));
@@ -124,9 +124,9 @@ public class SettingsPanel extends JPanel {
         form.add(themes);
 
         form.add(Box.createVerticalStrut(18));
-        form.add(section(I18n.s("settings.google_account")));
+        form.add(section(I18n.getLocale().get("settings.google_account")));
         form.add(Box.createVerticalStrut(8));
-        JLabel gHint = Theme.label(I18n.s("settings.google_hint"), 12f, Theme.MUTED);
+        JLabel gHint = Theme.label(I18n.getLocale().get("settings.google_hint"), 12f, Theme.MUTED);
         gHint.setAlignmentX(Component.LEFT_ALIGNMENT);
         form.add(gHint);
         form.add(Box.createVerticalStrut(10));
@@ -156,16 +156,16 @@ public class SettingsPanel extends JPanel {
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
         actions.setOpaque(false);
         actions.setAlignmentX(Component.LEFT_ALIGNMENT);
-        JButton save = Theme.primaryButton(I18n.s("settings.save"));
+        JButton save = Theme.primaryButton(I18n.getLocale().get("settings.save"));
         save.addActionListener(e -> save());
-        JButton reset = Theme.secondaryButton(I18n.s("settings.reset"));
+        JButton reset = Theme.secondaryButton(I18n.getLocale().get("settings.reset"));
         reset.addActionListener(e -> {
             javaPathField.setText("");
             gameDirField.setText("");
             memorySpinner.setValue(2048);
             save();
         });
-        JButton openDir = Theme.secondaryButton(I18n.s("settings.open_game_folder"));
+        JButton openDir = Theme.secondaryButton(I18n.getLocale().get("settings.open_game_folder"));
         openDir.addActionListener(e -> openGameDir());
         actions.add(save);
         actions.add(reset);
@@ -195,7 +195,7 @@ public class SettingsPanel extends JPanel {
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
                 super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
-                if (value instanceof I18n.Lang l) setText(l.label);
+                if (value instanceof I18n.Locale l) setText(l.name());
                 setBackground(isSelected ? Theme.ACCENT : Theme.INPUT);
                 setForeground(Theme.TEXT);
                 return this;
@@ -220,7 +220,7 @@ public class SettingsPanel extends JPanel {
         row.setAlignmentX(Component.LEFT_ALIGNMENT);
         row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 44));
         row.add(field, BorderLayout.CENTER);
-        JButton browse = Theme.secondaryButton(I18n.s("settings.browse"));
+        JButton browse = Theme.secondaryButton(I18n.getLocale().get("settings.browse"));
         browse.addActionListener(e -> {
             JFileChooser fc = new JFileChooser();
             fc.setFileSelectionMode(directory ? JFileChooser.DIRECTORIES_ONLY : JFileChooser.FILES_ONLY);
@@ -330,7 +330,7 @@ public class SettingsPanel extends JPanel {
         snapshotsBox.setSelected(config.isShowSnapshots());
         oldBox.setSelected(config.isShowOld());
         closeBox.setSelected(config.isCloseOnLaunch());
-        langCombo.setSelectedItem(I18n.Lang.fromId(config.getLanguage()));
+        langCombo.setSelectedItem(I18n.getLocaleById(config.getLanguage()).orElseGet(I18n::getLocale));
         refreshGoogleStatus();
     }
 
@@ -339,17 +339,17 @@ public class SettingsPanel extends JPanel {
         boolean logged = authService.isLoggedIn();
         if (logged) {
             AuthService.AuthSession s = authService.getSession();
-            String email = s.email == null || s.email.isBlank() ? I18n.s("settings.google_no_email") : s.email;
+            String email = s.email == null || s.email.isBlank() ? I18n.getLocale().get("settings.google_no_email") : s.email;
             String name = s.displayName == null ? "" : s.displayName.trim();
             googleEmailLabel.setText(name.isEmpty() ? email : (name + " (" + email + ")"));
             String code = cloudSyncService == null ? "" : cloudSyncService.myFriendCode();
-            String status = I18n.s("settings.google_signed_in");
-            if (code != null && !code.isBlank()) status += "  •  " + I18n.f("settings.google_friend_code", code);
+            String status = I18n.getLocale().get("settings.google_signed_in");
+            if (code != null && !code.isBlank()) status += "  •  " + I18n.getLocale().get("settings.google_friend_code", code);
             googleStatusLabel.setText(status);
             googleStatusLabel.setForeground(new Color(120, 210, 140));
         } else {
-            googleEmailLabel.setText(I18n.s("settings.google_not_signed"));
-            googleStatusLabel.setText(CloudConfig.isConfigured() ? I18n.s("settings.google_not_signed_hint") : I18n.s("settings.google_not_configured"));
+            googleEmailLabel.setText(I18n.getLocale().get("settings.google_not_signed"));
+            googleStatusLabel.setText(CloudConfig.isConfigured() ? I18n.getLocale().get("settings.google_not_signed_hint") : I18n.getLocale().get("settings.google_not_configured"));
             googleStatusLabel.setForeground(Theme.MUTED);
         }
         googleLoginBtn.setVisible(!logged);
@@ -360,12 +360,12 @@ public class SettingsPanel extends JPanel {
         if (authService == null) return;
         if (!CloudConfig.isConfigured()) {
             CloudConfig.saveTemplateIfMissing();
-            JOptionPane.showMessageDialog(this, I18n.f("settings.google_config_missing", CloudConfig.path().toString()),
+            JOptionPane.showMessageDialog(this, I18n.getLocale().get("settings.google_config_missing", CloudConfig.path().toString()),
                     "Google", JOptionPane.WARNING_MESSAGE);
             return;
         }
         googleLoginBtn.setEnabled(false);
-        googleStatusLabel.setText(I18n.s("settings.google_signing_in"));
+        googleStatusLabel.setText(I18n.getLocale().get("settings.google_signing_in"));
         new Thread(() -> {
             try {
                 AuthService.AuthSession s = authService.signInWithGoogle();
@@ -375,14 +375,14 @@ public class SettingsPanel extends JPanel {
                     googleLoginBtn.setEnabled(true);
                     refreshGoogleStatus();
                     onChange.run();
-                    JOptionPane.showMessageDialog(this, I18n.f("settings.google_signed_in_as", s.email == null ? s.uid : s.email),
+                    JOptionPane.showMessageDialog(this, I18n.getLocale().get("settings.google_signed_in_as", s.email == null ? s.uid : s.email),
                             "Google", JOptionPane.INFORMATION_MESSAGE);
                 });
             } catch (Exception ex) {
                 SwingUtilities.invokeLater(() -> {
                     googleLoginBtn.setEnabled(true);
                     refreshGoogleStatus();
-                    JOptionPane.showMessageDialog(this, I18n.f("settings.google_sign_in_failed", String.valueOf(ex.getMessage())),
+                    JOptionPane.showMessageDialog(this, I18n.getLocale().get("settings.google_sign_in_failed", String.valueOf(ex.getMessage())),
                             "Google", JOptionPane.WARNING_MESSAGE);
                 });
             }
@@ -391,7 +391,7 @@ public class SettingsPanel extends JPanel {
 
     private void doGoogleSignOut() {
         if (authService == null) return;
-        int ok = JOptionPane.showConfirmDialog(this, I18n.s("settings.google_sign_out_confirm"),
+        int ok = JOptionPane.showConfirmDialog(this, I18n.getLocale().get("settings.google_sign_out_confirm"),
                 "Google", JOptionPane.YES_NO_OPTION);
         if (ok == JOptionPane.YES_OPTION) {
             authService.logout();
@@ -401,8 +401,8 @@ public class SettingsPanel extends JPanel {
     }
 
     private void save() {
-        I18n.Lang selectedLang = (I18n.Lang) langCombo.getSelectedItem();
-        String newLangId = selectedLang == null ? "ru" : selectedLang.id;
+        I18n.Locale selectedLang = (I18n.Locale) langCombo.getSelectedItem();
+        String newLangId = selectedLang == null ? "ru_RU" : selectedLang.id();
         boolean langChanged = !newLangId.equalsIgnoreCase(config.getLanguage());
 
         config.setJavaPath(emptyToNull(javaPathField.getText()));
@@ -415,7 +415,7 @@ public class SettingsPanel extends JPanel {
         config.save();
 
         if (langChanged) {
-            I18n.setCurrentById(newLangId);
+            I18n.setLocaleById(newLangId);
             // Rebuild the whole frame so all panels pick up the new language.
             Window w = SwingUtilities.getWindowAncestor(this);
             Point loc = w != null ? w.getLocation() : null;
@@ -428,12 +428,12 @@ public class SettingsPanel extends JPanel {
             if (size != null) newFrame.setSize(size);
             newFrame.showPage("settings");
             newFrame.setVisible(true);
-            JOptionPane.showMessageDialog(newFrame, I18n.s("settings.saved"), "SelfMC", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(newFrame, I18n.getLocale().get("settings.saved"), "SelfMC", JOptionPane.INFORMATION_MESSAGE);
             return;
         }
 
         onChange.run();
-        JOptionPane.showMessageDialog(this, I18n.s("settings.saved"), "SelfMC", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(this, I18n.getLocale().get("settings.saved"), "SelfMC", JOptionPane.INFORMATION_MESSAGE);
     }
 
     private void openGameDir() {
@@ -442,7 +442,7 @@ public class SettingsPanel extends JPanel {
             dir.mkdirs();
             Desktop.getDesktop().open(dir);
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, I18n.s("settings.open_folder_error") + e.getMessage());
+            JOptionPane.showMessageDialog(this, I18n.getLocale().get("settings.open_folder_error") + e.getMessage());
         }
     }
 

@@ -35,9 +35,9 @@ public class CloudSyncService {
     }
 
     public BindResult bindNickname(String nickname) throws Exception {
-        if (!isAvailable()) return BindResult.err(I18n.s("cloud.not_logged_in"));
+        if (!isAvailable()) return BindResult.err(I18n.getLocale().get("cloud.not_logged_in"));
         String nick = nickname == null ? "" : nickname.trim();
-        if (!nick.matches("[A-Za-z0-9_]{3,16}")) return BindResult.err(I18n.s("accounts.invalid_name"));
+        if (!nick.matches("[A-Za-z0-9_]{3,16}")) return BindResult.err(I18n.getLocale().get("accounts.invalid_name"));
         String key = nick.toLowerCase(Locale.ROOT);
         String uid = auth.getSession().uid;
         String token = auth.getValidIdToken();
@@ -51,14 +51,14 @@ public class CloudSyncService {
         }
         String owner = existing == null ? null : Json.getStr(existing, "uid");
         if (owner != null && !owner.isBlank() && !owner.equals(uid)) {
-            return BindResult.err(I18n.s("cloud.nick_taken"));
+            return BindResult.err(I18n.getLocale().get("cloud.nick_taken"));
         }
 
         // Enforce max 3
         List<String> mine = listMyNicknames();
         boolean alreadyMine = mine.stream().anyMatch(n -> n.equalsIgnoreCase(nick));
         if (!alreadyMine && mine.size() >= 3) {
-            return BindResult.err(I18n.s("cloud.nick_limit"));
+            return BindResult.err(I18n.getLocale().get("cloud.nick_limit"));
         }
 
         // Reserve nickname -> uid
@@ -69,7 +69,7 @@ public class CloudSyncService {
         try {
             putJson(path("/usernames/" + encPath(key)), reg, token);
         } catch (Exception e) {
-            if (isPermissionDenied(e)) return BindResult.err(I18n.s("cloud.nick_taken"));
+            if (isPermissionDenied(e)) return BindResult.err(I18n.getLocale().get("cloud.nick_taken"));
             throw e;
         }
 
@@ -81,11 +81,11 @@ public class CloudSyncService {
         try {
             putJson(path("/users/" + encPath(uid) + "/mc_accounts/" + encPath(key)), entry, token);
         } catch (Exception e) {
-            if (isPermissionDenied(e)) return BindResult.err(I18n.s("cloud.nick_taken"));
+            if (isPermissionDenied(e)) return BindResult.err(I18n.getLocale().get("cloud.nick_taken"));
             throw e;
         }
 
-        return BindResult.ok(I18n.s("cloud.nick_bound"));
+        return BindResult.ok(I18n.getLocale().get("cloud.nick_bound"));
     }
 
     public void unbindNickname(String nickname) throws Exception {

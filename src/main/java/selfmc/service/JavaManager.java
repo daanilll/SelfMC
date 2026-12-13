@@ -5,10 +5,8 @@ import selfmc.util.FileUtil;
 import selfmc.util.Json;
 import selfmc.util.OsUtil;
 
-import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.nio.file.*;
 import java.util.Comparator;
 import java.util.Locale;
@@ -224,7 +222,7 @@ public class JavaManager {
         String arch = OsUtil.getArch();
         // Adoptium arch naming: x64, aarch64, x86
         String url = "https://api.adoptium.net/v3/binary/latest/" + major + "/ga/" + os + "/" + arch + "/jre/hotspot/normal/eclipse?project=jdk";
-        log.accept(I18n.f("svc.java_downloading", major, os, arch));
+        log.accept(I18n.getLocale().get("svc.java_downloading", major, os, arch));
         log.accept(url);
 
         Path runtimeDir = OsUtil.getAppDir().resolve("runtime").resolve("java-" + major);
@@ -236,7 +234,7 @@ public class JavaManager {
         Files.createDirectories(archive.getParent());
         download.downloadToFile(url, archive, progress);
 
-        log.accept(I18n.f("svc.java_extracting", major));
+        log.accept(I18n.getLocale().get("svc.java_extracting", major));
         if (ext.equals(".zip")) {
             extractZip(archive, runtimeDir);
         } else {
@@ -245,7 +243,7 @@ public class JavaManager {
         // make executable
         Path javaBin = findManagedJava(major);
         if (javaBin == null) {
-            throw new IOException(I18n.f("svc.java_not_found", runtimeDir));
+            throw new IOException(I18n.getLocale().get("svc.java_not_found", runtimeDir));
         }
         javaBin.toFile().setExecutable(true);
         // also chmod bin/*
@@ -255,7 +253,7 @@ public class JavaManager {
                 s.forEach(p -> p.toFile().setExecutable(true));
             } catch (Exception ignored) {}
         }
-        log.accept(I18n.f("svc.java_ready", major, javaBin));
+        log.accept(I18n.getLocale().get("svc.java_ready", major, javaBin));
         try { Files.deleteIfExists(archive); } catch (Exception ignored) {}
         return javaBin.toString();
     }

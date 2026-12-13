@@ -16,7 +16,6 @@ import java.nio.file.Path;
 import java.util.*;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.function.Consumer;
 
 public class VersionsPanel extends JPanel {
     private final AppConfig config;
@@ -28,14 +27,14 @@ public class VersionsPanel extends JPanel {
 
     private final JPanel listPanel = new JPanel();
     private final JTextField searchField = Theme.textField();
-    private final JLabel statusLabel = Theme.label(I18n.s("versions.ready"), 13f, Theme.MUTED);
+    private final JLabel statusLabel = Theme.label(I18n.getLocale().get("versions.ready"), 13f, Theme.MUTED);
     private final JTextArea logArea = new JTextArea();
-    private final JLabel selectedLabel = Theme.title(I18n.s("versions.none"), 18f);
-    private final JLabel selectedMeta = Theme.label(I18n.s("versions.pick"), 13f, Theme.MUTED);
-    private final JButton playBtn = Theme.primaryButton(I18n.s("versions.play"));
-    private final JButton installBtn = Theme.secondaryButton(I18n.s("versions.install"));
-    private final JButton vulkanBtn = Theme.secondaryButton(I18n.s("versions.install_vulkanmod"));
-    private final JButton cancelBtn = Theme.secondaryButton(I18n.s("versions.cancel"));
+    private final JLabel selectedLabel = Theme.title(I18n.getLocale().get("versions.none"), 18f);
+    private final JLabel selectedMeta = Theme.label(I18n.getLocale().get("versions.pick"), 13f, Theme.MUTED);
+    private final JButton playBtn = Theme.primaryButton(I18n.getLocale().get("versions.play"));
+    private final JButton installBtn = Theme.secondaryButton(I18n.getLocale().get("versions.install"));
+    private final JButton vulkanBtn = Theme.secondaryButton(I18n.getLocale().get("versions.install_vulkanmod"));
+    private final JButton cancelBtn = Theme.secondaryButton(I18n.getLocale().get("versions.cancel"));
     private final JProgressBar progressBar = new JProgressBar(0, 100);
 
     private final AtomicBoolean busy = new AtomicBoolean(false);
@@ -72,9 +71,9 @@ public class VersionsPanel extends JPanel {
         header.setOpaque(false);
         header.setLayout(new BoxLayout(header, BoxLayout.Y_AXIS));
 
-        JLabel title = Theme.title(I18n.s("versions.title"), 28f);
+        JLabel title = Theme.title(I18n.getLocale().get("versions.title"), 28f);
         title.setAlignmentX(Component.LEFT_ALIGNMENT);
-        JLabel sub = Theme.label(I18n.s("versions.subtitle"), 14f, Theme.MUTED);
+        JLabel sub = Theme.label(I18n.getLocale().get("versions.subtitle"), 14f, Theme.MUTED);
         sub.setAlignmentX(Component.LEFT_ALIGNMENT);
         header.add(title);
         header.add(Box.createVerticalStrut(6));
@@ -86,7 +85,7 @@ public class VersionsPanel extends JPanel {
         filters.setOpaque(false);
         filters.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        allFilterBtn = chip(I18n.s("versions.all"), true);
+        allFilterBtn = chip(I18n.getLocale().get("versions.all"), true);
         allFilterBtn.addActionListener(e -> { filter = null; updateFilterChips(); applyFilter(); });
         filters.add(allFilterBtn);
 
@@ -97,7 +96,7 @@ public class VersionsPanel extends JPanel {
             filters.add(b);
         }
 
-        JButton refreshBtn = Theme.secondaryButton(I18n.s("versions.refresh"));
+        JButton refreshBtn = Theme.secondaryButton(I18n.getLocale().get("versions.refresh"));
         refreshBtn.setBorder(new EmptyBorder(8, 14, 8, 14));
         refreshBtn.addActionListener(e -> loadVersionsAsync());
         filters.add(Box.createHorizontalStrut(8));
@@ -111,10 +110,10 @@ public class VersionsPanel extends JPanel {
         searchRow.setOpaque(false);
         searchRow.setAlignmentX(Component.LEFT_ALIGNMENT);
         searchRow.setMaximumSize(new Dimension(Integer.MAX_VALUE, 44));
-        searchField.putClientProperty("JTextField.placeholderText", I18n.s("versions.search"));
-        searchField.setToolTipText(I18n.s("versions.search_tooltip"));
+        searchField.putClientProperty("JTextField.placeholderText", I18n.getLocale().get("versions.search"));
+        searchField.setToolTipText(I18n.getLocale().get("versions.search_tooltip"));
         searchField.getDocument().addDocumentListener(new SimpleDocumentListener(this::applyFilter));
-        JLabel searchLbl = Theme.label(I18n.s("versions.search_label"), 13f, Theme.MUTED);
+        JLabel searchLbl = Theme.label(I18n.getLocale().get("versions.search_label"), 13f, Theme.MUTED);
         searchRow.add(searchLbl, BorderLayout.WEST);
         searchRow.add(searchField, BorderLayout.CENTER);
         header.add(searchRow);
@@ -164,7 +163,7 @@ public class VersionsPanel extends JPanel {
 
         selectedLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         selectedMeta.setAlignmentX(Component.LEFT_ALIGNMENT);
-        detail.add(Theme.label(I18n.s("versions.selected"), 12f, Theme.MUTED));
+        detail.add(Theme.label(I18n.getLocale().get("versions.selected"), 12f, Theme.MUTED));
         detail.add(Box.createVerticalStrut(8));
         detail.add(selectedLabel);
         detail.add(Box.createVerticalStrut(6));
@@ -197,7 +196,7 @@ public class VersionsPanel extends JPanel {
         detail.add(progressBar);
         detail.add(Box.createVerticalStrut(8));
 
-        JLabel hint = Theme.label(I18n.s("versions.hint"), 12f, Theme.MUTED);
+        JLabel hint = Theme.label(I18n.getLocale().get("versions.hint"), 12f, Theme.MUTED);
         hint.setAlignmentX(Component.LEFT_ALIGNMENT);
         detail.add(hint);
 
@@ -211,7 +210,7 @@ public class VersionsPanel extends JPanel {
         logCard.setAlignmentX(Component.LEFT_ALIGNMENT);
         JPanel logTop = new JPanel(new BorderLayout());
         logTop.setOpaque(false);
-        logTop.add(Theme.label(I18n.s("versions.log_title"), 12f, Theme.MUTED), BorderLayout.WEST);
+        logTop.add(Theme.label(I18n.getLocale().get("versions.log_title"), 12f, Theme.MUTED), BorderLayout.WEST);
         statusLabel.setHorizontalAlignment(SwingConstants.RIGHT);
         logTop.add(statusLabel, BorderLayout.EAST);
         logCard.add(logTop, BorderLayout.NORTH);
@@ -308,7 +307,7 @@ public class VersionsPanel extends JPanel {
     private void renderList() {
         listPanel.removeAll();
         if (shownVersions.isEmpty()) {
-            JLabel empty = Theme.label(I18n.s("versions.not_found"), 13f, Theme.MUTED);
+            JLabel empty = Theme.label(I18n.getLocale().get("versions.not_found"), 13f, Theme.MUTED);
             empty.setBorder(new EmptyBorder(20, 16, 20, 16));
             empty.setAlignmentX(Component.LEFT_ALIGNMENT);
             listPanel.add(empty);
@@ -320,7 +319,7 @@ public class VersionsPanel extends JPanel {
                 listPanel.add(Box.createVerticalStrut(6));
             }
             if (shownVersions.size() > limit) {
-                JLabel more = Theme.label(I18n.s("versions.shown_first") + limit + " / " + shownVersions.size() + I18n.s("versions.refine"), 12f, Theme.MUTED);
+                JLabel more = Theme.label(I18n.getLocale().get("versions.shown_first") + limit + " / " + shownVersions.size() + I18n.getLocale().get("versions.refine"), 12f, Theme.MUTED);
                 more.setBorder(new EmptyBorder(8,8,8,8));
                 more.setAlignmentX(Component.LEFT_ALIGNMENT);
                 listPanel.add(more);
@@ -354,7 +353,7 @@ public class VersionsPanel extends JPanel {
         });
 
         JLabel name = Theme.label(v.getLoader() == Loader.VANILLA ? v.getGameVersion() : v.getDisplayName(), 14f, Theme.TEXT);
-        JLabel meta = Theme.label(v.getLoaderLabel() + (v.isInstalled() ? I18n.s("versions.installed") : ""), 11f, v.isInstalled() ? Theme.ACCENT_2 : Theme.MUTED);
+        JLabel meta = Theme.label(v.getLoaderLabel() + (v.isInstalled() ? I18n.getLocale().get("versions.installed") : ""), 11f, v.isInstalled() ? Theme.ACCENT_2 : Theme.MUTED);
         JPanel text = new JPanel();
         text.setOpaque(false);
         text.setLayout(new BoxLayout(text, BoxLayout.Y_AXIS));
@@ -405,7 +404,7 @@ public class VersionsPanel extends JPanel {
         this.selected = v;
         selectedLabel.setText(v.getDisplayName());
         String meta = v.getLoaderLabel() + " • " + v.getGameVersion();
-        meta += v.isInstalled() ? I18n.s("versions.installed") : I18n.s("versions.not_installed");
+        meta += v.isInstalled() ? I18n.getLocale().get("versions.installed") : I18n.getLocale().get("versions.not_installed");
         selectedMeta.setText(meta);
         config.setLastVersionId(v.getId());
         config.setLastVersionLoader(v.getLoader() == null ? "VANILLA" : v.getLoader().name());
@@ -420,7 +419,7 @@ public class VersionsPanel extends JPanel {
         installBtn.setEnabled(selected != null && !busy.get());
         vulkanBtn.setEnabled(selected != null && !busy.get());
         if (!hasAccount) {
-            statusLabel.setText(I18n.s("versions.add_account_first"));
+            statusLabel.setText(I18n.getLocale().get("versions.add_account_first"));
         }
     }
 
@@ -464,8 +463,8 @@ public class VersionsPanel extends JPanel {
 
     private void loadVersionsAsync() {
         if (busy.get()) return;
-        setBusy(true, I18n.s("versions.loading_versions"));
-        log(I18n.s("versions.loading_versions"));
+        setBusy(true, I18n.getLocale().get("versions.loading_versions"));
+        log(I18n.getLocale().get("versions.loading_versions"));
         bg("selfmc-version-loader", () -> {
             try {
                 List<VersionInfo> vanilla = versionService.loadVanilla(config.isShowSnapshots(), config.isShowOld());
@@ -499,13 +498,13 @@ public class VersionsPanel extends JPanel {
                     allVersions = all;
                     applyFilter();
                     restoreSelection();
-                    setBusy(false, I18n.s("versions.versions_loaded"));
-                    log(I18n.f("versions.loaded_count", all.size()));
+                    setBusy(false, I18n.getLocale().get("versions.versions_loaded"));
+                    log(I18n.getLocale().get("versions.loaded_count", all.size()));
                 });
             } catch (Exception e) {
                 SwingUtilities.invokeLater(() -> {
-                    setBusy(false, I18n.s("versions.load_error"));
-                    log(I18n.s("versions.load_error") + ": " + e.getMessage());
+                    setBusy(false, I18n.getLocale().get("versions.load_error"));
+                    log(I18n.getLocale().get("versions.load_error") + ": " + e.getMessage());
                     // show cached/installed only
                     List<VersionInfo> installed = versionService.getInstalledVersions(config.resolveGameDir());
                     allVersions = new ArrayList<>(installed);
@@ -567,8 +566,8 @@ public class VersionsPanel extends JPanel {
     private void installSelected() {
         if (selected == null || busy.get() || isMinecraftRunning()) return;
         VersionInfo v = selected;
-        setBusy(true, I18n.s("versions.installing") + v.getDisplayName() + "...");
-        log("=== " + I18n.s("versions.installing") + v.getDisplayName() + " ===");
+        setBusy(true, I18n.getLocale().get("versions.installing") + v.getDisplayName() + "...");
+        log("=== " + I18n.getLocale().get("versions.installing") + v.getDisplayName() + " ===");
         bg("selfmc-install", () -> {
             try {
                 installService.ensureVersionInstalled(v, config.resolveGameDir(), this::log);
@@ -576,14 +575,14 @@ public class VersionsPanel extends JPanel {
                 SwingUtilities.invokeLater(() -> {
                     applyFilter();
                     selectVersion(v);
-                    setBusy(false, I18n.s("versions.install_done"));
-                    log(I18n.s("versions.install_done") + " " + v.getDisplayName());
+                    setBusy(false, I18n.getLocale().get("versions.install_done"));
+                    log(I18n.getLocale().get("versions.install_done") + " " + v.getDisplayName());
                 });
             } catch (Exception e) {
                 SwingUtilities.invokeLater(() -> {
-                    setBusy(false, I18n.s("versions.install_error"));
-                    log(I18n.s("versions.load_error") + ": " + e.getMessage());
-                    JOptionPane.showMessageDialog(this, String.valueOf(e.getMessage()), I18n.s("versions.installing"), JOptionPane.WARNING_MESSAGE);
+                    setBusy(false, I18n.getLocale().get("versions.install_error"));
+                    log(I18n.getLocale().get("versions.load_error") + ": " + e.getMessage());
+                    JOptionPane.showMessageDialog(this, String.valueOf(e.getMessage()), I18n.getLocale().get("versions.installing"), JOptionPane.WARNING_MESSAGE);
                 });
             }
         }).start();
@@ -592,29 +591,29 @@ public class VersionsPanel extends JPanel {
     private void launchSelected() {
         if (selected == null || busy.get() || isMinecraftRunning()) {
             if (isMinecraftRunning()) {
-                JOptionPane.showMessageDialog(this, I18n.s("versions.mc_running_msg"), "SelfMC", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(this, I18n.getLocale().get("versions.mc_running_msg"), "SelfMC", JOptionPane.INFORMATION_MESSAGE);
             }
             return;
         }
         if (config.getSelectedAccount() == null) {
-            JOptionPane.showMessageDialog(this, I18n.s("versions.add_account_first"), I18n.s("versions.no_account_title"), JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, I18n.getLocale().get("versions.add_account_first"), I18n.getLocale().get("versions.no_account_title"), JOptionPane.WARNING_MESSAGE);
             frame.showPage("accounts");
             return;
         }
         VersionInfo v = selected;
         cancelRequested.set(false);
         runningProcess = null;
-        setBusy(true, I18n.s("versions.preparing"), true);
+        setBusy(true, I18n.getLocale().get("versions.preparing"), true);
         log("=== Play: " + v.getDisplayName() + " ===");
         bg("selfmc-launch", () -> {
             try {
                 Path gameDir = config.resolveGameDir();
                 // install if needed
                 if (!isVersionJsonPresent(v, gameDir)) {
-                    log(I18n.s("versions.installing") + v.getDisplayName() + "...");
+                    log(I18n.getLocale().get("versions.installing") + v.getDisplayName() + "...");
                     installService.ensureVersionInstalled(v, gameDir, this::log);
                 }
-                if (cancelRequested.get()) throw new InterruptedException(I18n.s("versions.launch_cancelled"));
+                if (cancelRequested.get()) throw new InterruptedException(I18n.getLocale().get("versions.launch_cancelled"));
                 String versionId = resolveInstalledVersionId(v, gameDir);
                 if (versionId == null) versionId = v.getId();
 
@@ -622,35 +621,35 @@ public class VersionsPanel extends JPanel {
                 Path versionJson = gameDir.resolve("versions").resolve(versionId).resolve(versionId + ".json");
                 String loaderHint = v.getLoader() == null ? "" : v.getLoader().name();
                 int requiredJava = javaManager.requiredJavaMajor(v.getGameVersion(), versionJson, versionId + " " + loaderHint);
-                log(I18n.f("versions.java_required", requiredJava));
+                log(I18n.getLocale().get("versions.java_required", requiredJava));
                 String javaPath = javaManager.resolveJava(requiredJava, config.getJavaPath());
                 if (javaPath == null) {
-                    log(I18n.s("versions.downloading_java"));
+                    log(I18n.getLocale().get("versions.downloading_java"));
                     javaPath = javaManager.installJava(requiredJava, this::log, p -> {
                         int pct = (int) (p * 100);
                         SwingUtilities.invokeLater(() -> {
-                            statusLabel.setText(I18n.s("versions.downloading_java") + pct + "%");
+                            statusLabel.setText(I18n.getLocale().get("versions.downloading_java") + pct + "%");
                             progressBar.setVisible(true);
                             progressBar.setIndeterminate(false);
                             progressBar.setValue(pct);
-                            progressBar.setString(I18n.s("versions.downloading_java") + pct + "%");
+                            progressBar.setString(I18n.getLocale().get("versions.downloading_java") + pct + "%");
                         });
                     });
                 }
-                if (cancelRequested.get()) throw new InterruptedException(I18n.s("versions.launch_cancelled"));
+                if (cancelRequested.get()) throw new InterruptedException(I18n.getLocale().get("versions.launch_cancelled"));
                 log("Java: " + javaPath);
 
                 String finalVersionId = versionId;
                 String finalJavaPath = javaPath;
                 Process process = launchService.launch(config, finalVersionId, finalJavaPath, this::log,
-                        (done, total) -> setProgress(I18n.s("versions.checking_assets"), done, total),
+                        (done, total) -> setProgress(I18n.getLocale().get("versions.checking_assets"), done, total),
                         cancelRequested::get);
                 runningProcess = process;
                 log("PID " + process.pid());
 
                 final boolean hideLauncher = config.isCloseOnLaunch();
                 SwingUtilities.invokeLater(() -> {
-                    setBusy(false, I18n.s("versions.game_started"));
+                    setBusy(false, I18n.getLocale().get("versions.game_started"));
                     if (hideLauncher) {
                         frame.hideForMinecraftLaunch();
                     }
@@ -670,27 +669,27 @@ public class VersionsPanel extends JPanel {
                     if (hideLauncher) {
                         frame.restoreFromMinecraftLaunch();
                     }
-                    log(I18n.f("versions.game_closed", code));
-                    setBusy(false, I18n.f("versions.game_closed", code));
+                    log(I18n.getLocale().get("versions.game_closed", code));
+                    setBusy(false, I18n.getLocale().get("versions.game_closed", code));
                 });
             } catch (InterruptedException e) {
                 SwingUtilities.invokeLater(() -> {
-                    setBusy(false, I18n.s("versions.launch_cancelled"));
-                    log(I18n.s("versions.launch_cancelled"));
+                    setBusy(false, I18n.getLocale().get("versions.launch_cancelled"));
+                    log(I18n.getLocale().get("versions.launch_cancelled"));
                 });
             } catch (Exception e) {
                 if (cancelRequested.get()) {
                     SwingUtilities.invokeLater(() -> {
-                        setBusy(false, I18n.s("versions.launch_cancelled"));
-                        log(I18n.s("versions.launch_cancelled"));
+                        setBusy(false, I18n.getLocale().get("versions.launch_cancelled"));
+                        log(I18n.getLocale().get("versions.launch_cancelled"));
                     });
                     return;
                 }
                 SwingUtilities.invokeLater(() -> {
-                    setBusy(false, I18n.s("versions.launch_error"));
-                    log(I18n.s("versions.load_error") + ": " + e.getMessage());
+                    setBusy(false, I18n.getLocale().get("versions.launch_error"));
+                    log(I18n.getLocale().get("versions.load_error") + ": " + e.getMessage());
                     e.printStackTrace();
-                    JOptionPane.showMessageDialog(this, String.valueOf(e.getMessage()), I18n.s("versions.launch_error"), JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(this, String.valueOf(e.getMessage()), I18n.getLocale().get("versions.launch_error"), JOptionPane.ERROR_MESSAGE);
                 });
             } finally {
                 runningProcess = null;
@@ -737,7 +736,7 @@ public class VersionsPanel extends JPanel {
         vulkanBtn.setEnabled(!b && !mcRunning && selected != null);
         cancelBtn.setVisible(b && canCancel);
         cancelBtn.setEnabled(b && canCancel);
-        playBtn.setText(mcRunning ? I18n.s("versions.mc_running") : (b ? I18n.s("versions.wait") : I18n.s("versions.play")));
+        playBtn.setText(mcRunning ? I18n.getLocale().get("versions.mc_running") : (b ? I18n.getLocale().get("versions.wait") : I18n.getLocale().get("versions.play")));
         if (!b) {
             cancelRequested.set(false);
             progressBar.setVisible(false);
@@ -762,12 +761,12 @@ public class VersionsPanel extends JPanel {
             default -> null;
         };
         if (loader == null) {
-            JOptionPane.showMessageDialog(this, I18n.f("versions.vulkanmod_loader_unsupported", v.getLoaderLabel()),
+            JOptionPane.showMessageDialog(this, I18n.getLocale().get("versions.vulkanmod_loader_unsupported", v.getLoaderLabel()),
                     "VulkanMod", JOptionPane.WARNING_MESSAGE);
             return;
         }
         String gameVersion = v.getGameVersion();
-        setBusy(true, I18n.s("versions.vulkanmod_installing"));
+        setBusy(true, I18n.getLocale().get("versions.vulkanmod_installing"));
         log("=== VulkanMod (" + loader + ", " + gameVersion + ") ===");
         bg("selfmc-vulkanmod", () -> {
             try {
@@ -775,18 +774,18 @@ public class VersionsPanel extends JPanel {
                 String loadersParam = java.net.URLEncoder.encode("[\"" + loader + "\"]", java.nio.charset.StandardCharsets.UTF_8);
                 String gvParam = java.net.URLEncoder.encode("[\"" + gameVersion + "\"]", java.nio.charset.StandardCharsets.UTF_8);
                 String url = "https://api.modrinth.com/v2/project/vulkanmod/version?loaders=" + loadersParam + "&game_versions=" + gvParam;
-                log(I18n.s("versions.vulkanmod_searching"));
+                log(I18n.getLocale().get("versions.vulkanmod_searching"));
                 String json = dl.getString(url);
                 Object root = selfmc.util.Json.parse(json);
                 java.util.List<Object> arr = selfmc.util.Json.arr(root);
                 if (arr == null || arr.isEmpty()) {
-                    throw new IOException(I18n.f("versions.vulkanmod_not_found", gameVersion, loader));
+                    throw new IOException(I18n.getLocale().get("versions.vulkanmod_not_found", gameVersion, loader));
                 }
                 Map<String, Object> ver = selfmc.util.Json.obj(arr.get(0));
-                if (ver == null) throw new IOException(I18n.f("versions.vulkanmod_not_found", gameVersion, loader));
+                if (ver == null) throw new IOException(I18n.getLocale().get("versions.vulkanmod_not_found", gameVersion, loader));
                 String versionNumber = selfmc.util.Json.getStr(ver, "version_number");
                 java.util.List<Object> files = selfmc.util.Json.arr(ver.get("files"));
-                if (files == null || files.isEmpty()) throw new IOException(I18n.s("versions.vulkanmod_no_file"));
+                if (files == null || files.isEmpty()) throw new IOException(I18n.getLocale().get("versions.vulkanmod_no_file"));
                 Map<String, Object> chosen = null;
                 for (Object fo : files) {
                     Map<String, Object> fm = selfmc.util.Json.obj(fo);
@@ -794,15 +793,15 @@ public class VersionsPanel extends JPanel {
                     if (selfmc.util.Json.bool(fm.get("primary"), false)) { chosen = fm; break; }
                     if (chosen == null) chosen = fm;
                 }
-                if (chosen == null) throw new IOException(I18n.s("versions.vulkanmod_no_file"));
+                if (chosen == null) throw new IOException(I18n.getLocale().get("versions.vulkanmod_no_file"));
                 String fileUrl = selfmc.util.Json.getStr(chosen, "url");
                 String fileName = selfmc.util.Json.getStr(chosen, "filename");
-                if (fileUrl == null || fileName == null) throw new IOException(I18n.s("versions.vulkanmod_no_file"));
+                if (fileUrl == null || fileName == null) throw new IOException(I18n.getLocale().get("versions.vulkanmod_no_file"));
 
                 Path modsDir = config.resolveGameDir().resolve("mods");
                 java.nio.file.Files.createDirectories(modsDir);
                 Path target = modsDir.resolve(fileName);
-                log(I18n.f("versions.vulkanmod_downloading", fileName));
+                log(I18n.getLocale().get("versions.vulkanmod_downloading", fileName));
                 dl.downloadToFile(fileUrl, target, p -> {
                     int pct = (int) Math.round(p * 100);
                     SwingUtilities.invokeLater(() -> {
@@ -810,18 +809,18 @@ public class VersionsPanel extends JPanel {
                         progressBar.setIndeterminate(false);
                         progressBar.setValue(pct);
                         progressBar.setString("VulkanMod " + pct + "%");
-                        statusLabel.setText(I18n.s("versions.vulkanmod_installing"));
+                        statusLabel.setText(I18n.getLocale().get("versions.vulkanmod_installing"));
                     });
                 }, cancelRequested::get);
                 SwingUtilities.invokeLater(() -> {
-                    setBusy(false, I18n.s("versions.vulkanmod_done"));
-                    log(I18n.f("versions.vulkanmod_done_path", target.toString()));
-                    JOptionPane.showMessageDialog(this, I18n.f("versions.vulkanmod_done_path", target.toString()), "VulkanMod", JOptionPane.INFORMATION_MESSAGE);
+                    setBusy(false, I18n.getLocale().get("versions.vulkanmod_done"));
+                    log(I18n.getLocale().get("versions.vulkanmod_done_path", target.toString()));
+                    JOptionPane.showMessageDialog(this, I18n.getLocale().get("versions.vulkanmod_done_path", target.toString()), "VulkanMod", JOptionPane.INFORMATION_MESSAGE);
                 });
             } catch (Exception e) {
                 SwingUtilities.invokeLater(() -> {
-                    setBusy(false, I18n.s("versions.vulkanmod_error"));
-                    log(I18n.s("versions.vulkanmod_error") + ": " + e.getMessage());
+                    setBusy(false, I18n.getLocale().get("versions.vulkanmod_error"));
+                    log(I18n.getLocale().get("versions.vulkanmod_error") + ": " + e.getMessage());
                     JOptionPane.showMessageDialog(this, String.valueOf(e.getMessage()), "VulkanMod", JOptionPane.WARNING_MESSAGE);
                 });
             }
@@ -831,8 +830,8 @@ public class VersionsPanel extends JPanel {
     private void cancelCurrent() {
         if (!busy.get()) return;
         cancelRequested.set(true);
-        log(I18n.s("versions.cancel_requested"));
-        statusLabel.setText(I18n.s("versions.cancelling"));
+        log(I18n.getLocale().get("versions.cancel_requested"));
+        statusLabel.setText(I18n.getLocale().get("versions.cancelling"));
         cancelBtn.setEnabled(false);
         Process p = runningProcess;
         if (p != null && p.isAlive()) {

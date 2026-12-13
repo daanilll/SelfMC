@@ -1,19 +1,17 @@
 package selfmc.ui;
 
-import selfmc.model.AppConfig;
 import selfmc.i18n.I18n;
+import selfmc.model.AppConfig;
 import selfmc.service.*;
 import selfmc.cloud.AuthService;
 import selfmc.cloud.CloudSyncService;
 
-import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.image.BufferedImage;
-import java.io.InputStream;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -126,7 +124,7 @@ public class MainFrame extends JFrame {
         nameBox.setOpaque(false);
         nameBox.setLayout(new BoxLayout(nameBox, BoxLayout.Y_AXIS));
         JLabel name = Theme.title("SelfMC", 22f);
-        JLabel sub = Theme.label(I18n.s("app.tagline"), 12f, Theme.MUTED);
+        JLabel sub = Theme.label(I18n.getLocale().get("app.tagline"), 12f, Theme.MUTED);
         nameBox.add(name);
         nameBox.add(sub);
         brand.add(nameBox);
@@ -134,17 +132,17 @@ public class MainFrame extends JFrame {
 
         side.add(Box.createVerticalStrut(28));
 
-        JLabel navLabel = Theme.label(I18n.s("nav.menu"), 11f, new Color(120, 130, 150));
+        JLabel navLabel = Theme.label(I18n.getLocale().get("nav.menu"), 11f, new Color(120, 130, 150));
         navLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         navLabel.setBorder(new EmptyBorder(0, 10, 8, 0));
         side.add(navLabel);
 
-        addNav(side, "welcome", I18n.s("nav.home"), "/icons/home.svg");
-        addNav(side, "accounts", I18n.s("nav.accounts"), "/icons/accounts.svg");
-        addNav(side, "versions", I18n.s("nav.versions"), "/icons/versions.svg");
-        addNav(side, "messenger", I18n.s("nav.messenger"), "/icons/chat.svg");
-        addNav(side, "settings", I18n.s("nav.settings"), "/icons/settings.svg");
-        addNav(side, "updates", I18n.s("nav.updates"), "/icons/update.svg");
+        addNav(side, "welcome", I18n.getLocale().get("nav.home"), "/icons/home.svg");
+        addNav(side, "accounts", I18n.getLocale().get("nav.accounts"), "/icons/accounts.svg");
+        addNav(side, "versions", I18n.getLocale().get("nav.versions"), "/icons/versions.svg");
+        addNav(side, "messenger", I18n.getLocale().get("nav.messenger"), "/icons/chat.svg");
+        addNav(side, "settings", I18n.getLocale().get("nav.settings"), "/icons/settings.svg");
+        addNav(side, "updates", I18n.getLocale().get("nav.updates"), "/icons/update.svg");
 
         side.add(Box.createVerticalGlue());
 
@@ -155,7 +153,7 @@ public class MainFrame extends JFrame {
         acct.setMaximumSize(new Dimension(220, 60));
         acct.setBorder(new EmptyBorder(12, 8, 0, 8));
 
-        JLabel acctTitle = Theme.label(I18n.s("nav.account"), 11f, Theme.MUTED);
+        JLabel acctTitle = Theme.label(I18n.getLocale().get("nav.account"), 11f, Theme.MUTED);
         JLabel acctName = Theme.label("", 13f, Theme.TEXT);
         acctName.setName("sidebarAccountName");
         JPanel acctText = new JPanel();
@@ -212,7 +210,7 @@ public class MainFrame extends JFrame {
         if (b == null) return;
         boolean logged = authService != null && authService.isLoggedIn();
         b.setLocked(!logged);
-        b.setToolTipText(logged ? null : I18n.s("messenger.locked_hint"));
+        b.setToolTipText(logged ? null : I18n.getLocale().get("messenger.locked_hint"));
     }
 
     public AuthService getAuthService() { return authService; }
@@ -225,9 +223,9 @@ public class MainFrame extends JFrame {
                 try {
                     if (launchTrayIcon == null) {
                         PopupMenu menu = new PopupMenu();
-                        MenuItem open = new MenuItem(I18n.s("tray.open"));
+                        MenuItem open = new MenuItem(I18n.getLocale().get("tray.open"));
                         open.addActionListener(e -> SwingUtilities.invokeLater(this::restoreFromMinecraftLaunch));
-                        MenuItem exit = new MenuItem(I18n.s("tray.close"));
+                        MenuItem exit = new MenuItem(I18n.getLocale().get("tray.close"));
                         exit.addActionListener(e -> {
                             config.save();
                             dispose();
@@ -294,7 +292,7 @@ public class MainFrame extends JFrame {
     private void updateSidebarAccount(JLabel label) {
         if (label == null) return;
         var acc = config.getSelectedAccount();
-        label.setText(acc == null ? I18n.s("nav.no_account") : acc.getUsername());
+        label.setText(acc == null ? I18n.getLocale().get("nav.no_account") : acc.getUsername());
         label.setForeground(acc == null ? Theme.MUTED : Theme.TEXT);
     }
 

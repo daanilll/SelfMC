@@ -1,5 +1,7 @@
 package selfmc.ui;
 
+import selfmc.i18n.I18n;
+
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
@@ -39,8 +41,8 @@ public final class Theme {
             this.card=card; this.cardHover=cardHover; this.cardBorder=cardBorder;
             this.accent=accent; this.accent2=accent2; this.text=text; this.muted=muted; this.input=input; this.scroll=scroll;
         }
-        public String name() { return selfmc.i18n.I18n.s(nameKey); }
-        public String description() { return selfmc.i18n.I18n.s(descKey); }
+        public String name() { return I18n.getLocale().get(nameKey); }
+        public String description() { return I18n.getLocale().get(descKey); }
     }
 
     public static final java.util.List<ThemeProfile> THEMES = java.util.List.of(

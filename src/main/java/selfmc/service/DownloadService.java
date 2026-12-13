@@ -57,7 +57,7 @@ public class DownloadService {
             int r;
             while ((r = in.read(buf)) != -1) {
                 if (cancel != null && cancel.getAsBoolean()) {
-                    throw new InterruptedException(I18n.s("svc.download_cancelled"));
+                    throw new InterruptedException(I18n.getLocale().get("svc.download_cancelled"));
                 }
                 out.write(buf, 0, r);
                 read += r;
@@ -69,7 +69,7 @@ public class DownloadService {
         }
         if (cancel != null && cancel.getAsBoolean()) {
             try { Files.deleteIfExists(tmp); } catch (Exception ignored) {}
-            throw new InterruptedException(I18n.s("svc.download_cancelled"));
+            throw new InterruptedException(I18n.getLocale().get("svc.download_cancelled"));
         }
         try {
             Files.move(tmp, target, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE);

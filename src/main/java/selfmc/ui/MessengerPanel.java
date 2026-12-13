@@ -31,7 +31,7 @@ public class MessengerPanel extends JPanel {
     private final JPanel root = new JPanel(rootCards);
 
     // locked UI
-    private final JButton lockedSignInBtn = Theme.primaryButton(I18n.s("messenger.sign_in"));
+    private final JButton lockedSignInBtn = Theme.primaryButton(I18n.getLocale().get("messenger.sign_in"));
 
     // chat UI
     private final DefaultListModel<FriendItem> friendsModel = new DefaultListModel<>();
@@ -39,18 +39,18 @@ public class MessengerPanel extends JPanel {
     private final JPanel requestsContainer = new JPanel();
     private final JTextField addField = Theme.textField();
     private final JLabel myCodeLabel = Theme.label("", 12f, Theme.MUTED);
-    private final JLabel chatTitle = Theme.title(I18n.s("messenger.no_chat"), 18f);
+    private final JLabel chatTitle = Theme.title(I18n.getLocale().get("messenger.no_chat"), 18f);
     private final JLabel chatStatus = Theme.label(" ", 12f, Theme.MUTED);
     private final JPanel messagesPanel = new JPanel();
     private final JScrollPane messagesScroll;
     private final JTextField inputField = Theme.textField();
-    private final JButton sendBtn = Theme.primaryButton(I18n.s("messenger.send"));
-    private final JButton addBtn = Theme.secondaryButton(I18n.s("messenger.add"));
-    private final JButton removeFriendBtn = Theme.dangerButton(I18n.s("messenger.remove_friend"));
-    private final JButton clearHistoryMeBtn = Theme.secondaryButton(I18n.s("messenger.clear_for_me"));
-    private final JButton clearHistoryBothBtn = Theme.secondaryButton(I18n.s("messenger.clear_for_both_short"));
-    private final JToggleButton friendsTabBtn = new JToggleButton(I18n.s("messenger.tab_friends"));
-    private final JToggleButton requestsTabBtn = new JToggleButton(I18n.s("messenger.tab_requests"));
+    private final JButton sendBtn = Theme.primaryButton(I18n.getLocale().get("messenger.send"));
+    private final JButton addBtn = Theme.secondaryButton(I18n.getLocale().get("messenger.add"));
+    private final JButton removeFriendBtn = Theme.dangerButton(I18n.getLocale().get("messenger.remove_friend"));
+    private final JButton clearHistoryMeBtn = Theme.secondaryButton(I18n.getLocale().get("messenger.clear_for_me"));
+    private final JButton clearHistoryBothBtn = Theme.secondaryButton(I18n.getLocale().get("messenger.clear_for_both_short"));
+    private final JToggleButton friendsTabBtn = new JToggleButton(I18n.getLocale().get("messenger.tab_friends"));
+    private final JToggleButton requestsTabBtn = new JToggleButton(I18n.getLocale().get("messenger.tab_requests"));
     private final CardLayout leftCards = new CardLayout();
     private final JPanel leftListArea = new JPanel(leftCards);
 
@@ -71,7 +71,7 @@ public class MessengerPanel extends JPanel {
         }
         public String toString() {
             String n = (name == null || name.isBlank()) ? uid : name;
-            if ("pending_out".equals(status)) return n + "  [" + I18n.s("messenger.pending_short") + "]";
+            if ("pending_out".equals(status)) return n + "  [" + I18n.getLocale().get("messenger.pending_short") + "]";
             if (code != null && !code.isBlank()) return n + "  (" + code + ")";
             return n;
         }
@@ -104,9 +104,9 @@ public class MessengerPanel extends JPanel {
         JPanel card = Theme.card();
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
         card.setBorder(new EmptyBorder(28, 28, 28, 28));
-        JLabel t = Theme.title(I18n.s("messenger.locked_title"), 24f);
+        JLabel t = Theme.title(I18n.getLocale().get("messenger.locked_title"), 24f);
         t.setAlignmentX(Component.LEFT_ALIGNMENT);
-        JLabel s = Theme.label(I18n.s("messenger.locked_text"), 14f, Theme.MUTED);
+        JLabel s = Theme.label(I18n.getLocale().get("messenger.locked_text"), 14f, Theme.MUTED);
         s.setAlignmentX(Component.LEFT_ALIGNMENT);
         lockedSignInBtn.setAlignmentX(Component.LEFT_ALIGNMENT);
         lockedSignInBtn.addActionListener(e -> doSignIn());
@@ -129,17 +129,17 @@ public class MessengerPanel extends JPanel {
         JPanel leftTop = new JPanel();
         leftTop.setOpaque(false);
         leftTop.setLayout(new BoxLayout(leftTop, BoxLayout.Y_AXIS));
-        JLabel title = Theme.title(I18n.s("messenger.title"), 22f);
+        JLabel title = Theme.title(I18n.getLocale().get("messenger.title"), 22f);
         title.setAlignmentX(Component.LEFT_ALIGNMENT);
         myCodeLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         leftTop.add(title); leftTop.add(Box.createVerticalStrut(6)); leftTop.add(myCodeLabel); leftTop.add(Box.createVerticalStrut(12));
 
-        JLabel addLbl = Theme.label(I18n.s("messenger.add_hint"), 12f, Theme.MUTED);
+        JLabel addLbl = Theme.label(I18n.getLocale().get("messenger.add_hint"), 12f, Theme.MUTED);
         addLbl.setAlignmentX(Component.LEFT_ALIGNMENT);
         leftTop.add(addLbl); leftTop.add(Box.createVerticalStrut(6));
         JPanel addRow = new JPanel(new BorderLayout(8, 0));
         addRow.setOpaque(false); addRow.setAlignmentX(Component.LEFT_ALIGNMENT); addRow.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
-        addField.putClientProperty("JTextField.placeholderText", I18n.s("messenger.add_placeholder"));
+        addField.putClientProperty("JTextField.placeholderText", I18n.getLocale().get("messenger.add_placeholder"));
         addRow.add(addField, BorderLayout.CENTER);
         addBtn.addActionListener(e -> sendFriendRequest());
         addRow.add(addBtn, BorderLayout.EAST);
@@ -175,7 +175,7 @@ public class MessengerPanel extends JPanel {
         leftListArea.add(rl, "requests");
         left.add(leftListArea, BorderLayout.CENTER);
 
-        JButton refreshBtn = Theme.secondaryButton(I18n.s("messenger.refresh"));
+        JButton refreshBtn = Theme.secondaryButton(I18n.getLocale().get("messenger.refresh"));
         refreshBtn.addActionListener(e -> { refreshFriendsAsync(); refreshRequestsAsync(); processOutgoingAcceptedAsync(); });
         JPanel leftBottom = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0)); leftBottom.setOpaque(false); leftBottom.add(refreshBtn);
         left.add(leftBottom, BorderLayout.SOUTH);
@@ -236,7 +236,7 @@ public class MessengerPanel extends JPanel {
     public void refreshAuthState() {
         boolean logged = auth != null && auth.isLoggedIn() && CloudConfig.isConfigured();
         rootCards.show(root, logged ? "chat" : "locked");
-        if (logged) myCodeLabel.setText(I18n.f("messenger.my_code", cloud.myFriendCode()));
+        if (logged) myCodeLabel.setText(I18n.getLocale().get("messenger.my_code", cloud.myFriendCode()));
         else stopPolling();
         updateRequestsTabLabel();
     }
@@ -255,7 +255,7 @@ public class MessengerPanel extends JPanel {
     private void doSignIn() {
         if (!CloudConfig.isConfigured()) {
             CloudConfig.saveTemplateIfMissing();
-            JOptionPane.showMessageDialog(this, I18n.f("settings.google_config_missing", CloudConfig.path().toString()), "Google", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, I18n.getLocale().get("settings.google_config_missing", CloudConfig.path().toString()), "Google", JOptionPane.WARNING_MESSAGE);
             return;
         }
         lockedSignInBtn.setEnabled(false);
@@ -265,7 +265,7 @@ public class MessengerPanel extends JPanel {
                 try { cloud.syncLocalAccountsToCloud(config); } catch (Exception ignored) {}
                 SwingUtilities.invokeLater(() -> { lockedSignInBtn.setEnabled(true); refreshAuthState(); onShow(); onChange.run(); });
             } catch (Exception ex) {
-                SwingUtilities.invokeLater(() -> { lockedSignInBtn.setEnabled(true); JOptionPane.showMessageDialog(this, I18n.f("settings.google_sign_in_failed", String.valueOf(ex.getMessage())), "Google", JOptionPane.WARNING_MESSAGE); });
+                SwingUtilities.invokeLater(() -> { lockedSignInBtn.setEnabled(true); JOptionPane.showMessageDialog(this, I18n.getLocale().get("settings.google_sign_in_failed", String.valueOf(ex.getMessage())), "Google", JOptionPane.WARNING_MESSAGE); });
             }
         }, "selfmc-google-signin").start();
     }
@@ -332,7 +332,7 @@ public class MessengerPanel extends JPanel {
                     }
                 });
             } catch (Exception e) {
-                SwingUtilities.invokeLater(() -> chatStatus.setText(I18n.f("messenger.error", safeMsg(e))));
+                SwingUtilities.invokeLater(() -> chatStatus.setText(I18n.getLocale().get("messenger.error", safeMsg(e))));
             }
         }, "selfmc-friends-refresh").start();
     }
@@ -358,14 +358,14 @@ public class MessengerPanel extends JPanel {
     }
 
     private void updateRequestsTabLabel() {
-        requestsTabBtn.setText(incomingRequestCount > 0 ? I18n.f("messenger.tab_requests_count", incomingRequestCount) : I18n.s("messenger.tab_requests"));
-        friendsTabBtn.setText(I18n.s("messenger.tab_friends"));
+        requestsTabBtn.setText(incomingRequestCount > 0 ? I18n.getLocale().get("messenger.tab_requests_count", incomingRequestCount) : I18n.getLocale().get("messenger.tab_requests"));
+        friendsTabBtn.setText(I18n.getLocale().get("messenger.tab_friends"));
     }
 
     private void renderRequests(List<Map<String,Object>> reqs) {
         requestsContainer.removeAll();
         if (reqs.isEmpty()) {
-            JLabel empty = Theme.label(I18n.s("messenger.no_requests"), 13f, Theme.MUTED);
+            JLabel empty = Theme.label(I18n.getLocale().get("messenger.no_requests"), 13f, Theme.MUTED);
             empty.setBorder(new EmptyBorder(12,12,12,12));
             requestsContainer.add(empty);
         } else {
@@ -387,11 +387,11 @@ public class MessengerPanel extends JPanel {
         row.setOpaque(true); row.setBackground(Theme.SIDEBAR); row.setBorder(new EmptyBorder(10,10,10,10));
         row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 90));
         String title = (name == null ? "?" : name) + (code != null && !code.isBlank() ? " ("+code+")" : "");
-        JLabel l = Theme.label(I18n.f("messenger.request_from", title), 13f, Theme.TEXT);
+        JLabel l = Theme.label(I18n.getLocale().get("messenger.request_from", title), 13f, Theme.TEXT);
         row.add(l, BorderLayout.NORTH);
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT,8,0)); actions.setOpaque(false);
-        JButton accept = Theme.primaryButton(I18n.s("messenger.accept"));
-        JButton decline = Theme.secondaryButton(I18n.s("messenger.decline"));
+        JButton accept = Theme.primaryButton(I18n.getLocale().get("messenger.accept"));
+        JButton decline = Theme.secondaryButton(I18n.getLocale().get("messenger.decline"));
         accept.addActionListener(e -> acceptRequest(fromUid, name, code, pk));
         decline.addActionListener(e -> declineRequest(fromUid));
         actions.add(accept); actions.add(decline);
@@ -414,13 +414,13 @@ public class MessengerPanel extends JPanel {
                     Map<String, Object> byNick = getJson(db("/usernames/" + enc(q.toLowerCase(Locale.ROOT))), token);
                     if (byNick != null) friendUid = Json.getStr(byNick, "uid");
                 }
-                if (friendUid == null || friendUid.isBlank()) throw new RuntimeException(I18n.s("messenger.user_not_found"));
-                if (friendUid.equals(myUid)) throw new RuntimeException(I18n.s("messenger.cannot_add_self"));
+                if (friendUid == null || friendUid.isBlank()) throw new RuntimeException(I18n.getLocale().get("messenger.user_not_found"));
+                if (friendUid.equals(myUid)) throw new RuntimeException(I18n.getLocale().get("messenger.cannot_add_self"));
 
                 // if already friend
                 Map<String, Object> existingFriend = getJson(db("/users/" + enc(myUid) + "/friends/" + enc(friendUid)), token);
                 if (existingFriend != null && friendUid.equals(Json.getStr(existingFriend, "uid"))) {
-                    throw new RuntimeException(I18n.s("messenger.already_friend"));
+                    throw new RuntimeException(I18n.getLocale().get("messenger.already_friend"));
                 }
 
                 Map<String, Object> myProf = getJson(db("/public_profiles/" + enc(myUid)), token);
@@ -454,11 +454,11 @@ public class MessengerPanel extends JPanel {
 
                 SwingUtilities.invokeLater(() -> {
                     addField.setText(""); addBtn.setEnabled(true);
-                    chatStatus.setText(I18n.s("messenger.request_sent"));
+                    chatStatus.setText(I18n.getLocale().get("messenger.request_sent"));
                     refreshFriendsAsync();
                 });
             } catch (Exception ex) {
-                SwingUtilities.invokeLater(() -> { addBtn.setEnabled(true); JOptionPane.showMessageDialog(this, safeMsg(ex), I18n.s("cloud.error_title"), JOptionPane.WARNING_MESSAGE); });
+                SwingUtilities.invokeLater(() -> { addBtn.setEnabled(true); JOptionPane.showMessageDialog(this, safeMsg(ex), I18n.getLocale().get("cloud.error_title"), JOptionPane.WARNING_MESSAGE); });
             }
         }, "selfmc-friend-request").start();
     }
@@ -485,9 +485,9 @@ public class MessengerPanel extends JPanel {
                 // cleanup outgoing marker on my side if any
                 delete(db("/users/" + enc(myUid) + "/outgoing_requests/" + enc(fromUid)), token);
 
-                SwingUtilities.invokeLater(() -> { chatStatus.setText(I18n.s("messenger.request_accepted")); refreshFriendsAsync(); refreshRequestsAsync(); });
+                SwingUtilities.invokeLater(() -> { chatStatus.setText(I18n.getLocale().get("messenger.request_accepted")); refreshFriendsAsync(); refreshRequestsAsync(); });
             } catch (Exception ex) {
-                SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(this, safeMsg(ex), I18n.s("cloud.error_title"), JOptionPane.WARNING_MESSAGE));
+                SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(this, safeMsg(ex), I18n.getLocale().get("cloud.error_title"), JOptionPane.WARNING_MESSAGE));
             }
         }, "selfmc-accept-request").start();
     }
@@ -499,9 +499,9 @@ public class MessengerPanel extends JPanel {
                 String myUid = auth.getSession().uid;
                 String token = auth.getValidIdToken();
                 delete(db("/friend_requests/" + enc(myUid) + "/" + enc(fromUid)), token);
-                SwingUtilities.invokeLater(() -> { chatStatus.setText(I18n.s("messenger.request_declined")); refreshRequestsAsync(); });
+                SwingUtilities.invokeLater(() -> { chatStatus.setText(I18n.getLocale().get("messenger.request_declined")); refreshRequestsAsync(); });
             } catch (Exception ex) {
-                SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(this, safeMsg(ex), I18n.s("cloud.error_title"), JOptionPane.WARNING_MESSAGE));
+                SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(this, safeMsg(ex), I18n.getLocale().get("cloud.error_title"), JOptionPane.WARNING_MESSAGE));
             }
         }, "selfmc-decline-request").start();
     }
@@ -555,8 +555,8 @@ public class MessengerPanel extends JPanel {
         if (f == null || !auth.isLoggedIn()) return;
         final String friendUid = f.uid;
         final String name = f.name == null ? f.uid : f.name;
-        int ok = JOptionPane.showConfirmDialog(this, I18n.f("messenger.remove_confirm", name),
-                I18n.s("messenger.remove_friend"), JOptionPane.YES_NO_OPTION);
+        int ok = JOptionPane.showConfirmDialog(this, I18n.getLocale().get("messenger.remove_confirm", name),
+                I18n.getLocale().get("messenger.remove_friend"), JOptionPane.YES_NO_OPTION);
         if (ok != JOptionPane.YES_OPTION) return;
         new Thread(() -> {
             try {
@@ -579,13 +579,13 @@ public class MessengerPanel extends JPanel {
                     if (friendUid.equals(selectedFriendUid)) {
                         openChat(null); // resets selectedFriend/messages/header
                     }
-                    chatStatus.setText(I18n.s("messenger.friend_removed"));
+                    chatStatus.setText(I18n.getLocale().get("messenger.friend_removed"));
                     // Force background sync
                     refreshFriendsAsync();
                     refreshRequestsAsync();
                 });
             } catch (Exception ex) {
-                SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(this, safeMsg(ex), I18n.s("cloud.error_title"), JOptionPane.WARNING_MESSAGE));
+                SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(this, safeMsg(ex), I18n.getLocale().get("cloud.error_title"), JOptionPane.WARNING_MESSAGE));
             }
         }, "selfmc-remove-friend").start();
     }
@@ -593,7 +593,7 @@ public class MessengerPanel extends JPanel {
     private void openChat(FriendItem f) {
         if (f == null) {
             selectedFriendUid = null; selectedFriendName = null; selectedFriendPubKey = null;
-            chatTitle.setText(I18n.s("messenger.no_chat"));
+            chatTitle.setText(I18n.getLocale().get("messenger.no_chat"));
             chatStatus.setText(" ");
             removeFriendBtn.setVisible(false);
             clearHistoryMeBtn.setVisible(false);
@@ -613,17 +613,17 @@ public class MessengerPanel extends JPanel {
         boolean accepted = "accepted".equals(f.status);
         clearHistoryMeBtn.setVisible(accepted);
         clearHistoryBothBtn.setVisible(accepted);
-        clearHistoryBothBtn.setText(I18n.f("messenger.clear_for_both_short_name", selectedFriendName == null ? "" : selectedFriendName));
+        clearHistoryBothBtn.setText(I18n.getLocale().get("messenger.clear_for_both_short_name", selectedFriendName == null ? "" : selectedFriendName));
         boolean canChat = "accepted".equals(f.status);
         inputField.setEnabled(canChat);
         sendBtn.setEnabled(canChat);
         if (!canChat) {
-            chatStatus.setText(I18n.s("messenger.pending_cannot_chat"));
+            chatStatus.setText(I18n.getLocale().get("messenger.pending_cannot_chat"));
             seenMsgIds.clear();
             messagesPanel.removeAll(); messagesPanel.revalidate(); messagesPanel.repaint();
             return;
         }
-        chatStatus.setText(I18n.s("messenger.loading_chat"));
+        chatStatus.setText(I18n.getLocale().get("messenger.loading_chat"));
         seenMsgIds.clear();
         messagesPanel.removeAll(); messagesPanel.revalidate(); messagesPanel.repaint();
         loadMessagesAsync(true);
@@ -640,12 +640,12 @@ public class MessengerPanel extends JPanel {
         String text = inputField.getText();
         if (text == null) return; text = text.trim();
         if (text.isEmpty() || selectedFriendUid == null) return;
-        if (text.length() > 500) { JOptionPane.showMessageDialog(this, I18n.s("messenger.too_long"), I18n.s("cloud.error_title"), JOptionPane.WARNING_MESSAGE); return; }
+        if (text.length() > 500) { JOptionPane.showMessageDialog(this, I18n.getLocale().get("messenger.too_long"), I18n.getLocale().get("cloud.error_title"), JOptionPane.WARNING_MESSAGE); return; }
         // ensure friend is accepted
         FriendItem sel = friendsList.getSelectedValue();
-        if (sel == null || !"accepted".equals(sel.status)) { JOptionPane.showMessageDialog(this, I18n.s("messenger.pending_cannot_chat"), I18n.s("cloud.error_title"), JOptionPane.WARNING_MESSAGE); return; }
+        if (sel == null || !"accepted".equals(sel.status)) { JOptionPane.showMessageDialog(this, I18n.getLocale().get("messenger.pending_cannot_chat"), I18n.getLocale().get("cloud.error_title"), JOptionPane.WARNING_MESSAGE); return; }
         long now = System.currentTimeMillis();
-        if (now - lastSendMs < 1000) { chatStatus.setText(I18n.s("messenger.slow_down")); return; }
+        if (now - lastSendMs < 1000) { chatStatus.setText(I18n.getLocale().get("messenger.slow_down")); return; }
         if (!auth.isLoggedIn() || !CloudConfig.isConfigured()) return;
 
         final String msgText = text;
@@ -660,7 +660,7 @@ public class MessengerPanel extends JPanel {
                     peerPub = prof == null ? null : Json.getStr(prof, "publicKey");
                     selectedFriendPubKey = peerPub;
                 }
-                if (peerPub == null || peerPub.isBlank()) throw new RuntimeException(I18n.s("messenger.no_peer_key"));
+                if (peerPub == null || peerPub.isBlank()) throw new RuntimeException(I18n.getLocale().get("messenger.no_peer_key"));
                 E2E.KeyPairBundle my = E2E.loadOrCreate(myUid);
                 String payload = E2E.encrypt(myUid, my.privateB64, peerPub, msgText);
                 String chatId = chatId(myUid, selectedFriendUid);
@@ -670,10 +670,10 @@ public class MessengerPanel extends JPanel {
                 msg.put("payload", payload); msg.put("type", "e2e-aesgcm-v1");
                 putJson(db("/chats/" + enc(chatId) + "/messages/" + enc(msgId)), msg, token);
                 lastSendMs = System.currentTimeMillis();
-                SwingUtilities.invokeLater(() -> { inputField.setText(""); sendBtn.setEnabled(true); chatStatus.setText(I18n.s("messenger.sent")); });
+                SwingUtilities.invokeLater(() -> { inputField.setText(""); sendBtn.setEnabled(true); chatStatus.setText(I18n.getLocale().get("messenger.sent")); });
                 loadMessagesAsync(false);
             } catch (Exception ex) {
-                SwingUtilities.invokeLater(() -> { sendBtn.setEnabled(true); chatStatus.setText(I18n.f("messenger.error", safeMsg(ex))); });
+                SwingUtilities.invokeLater(() -> { sendBtn.setEnabled(true); chatStatus.setText(I18n.getLocale().get("messenger.error", safeMsg(ex))); });
             }
         }, "selfmc-send-msg").start();
     }
@@ -724,8 +724,8 @@ public class MessengerPanel extends JPanel {
                     String payload = Json.getStr(m, "payload");
                     String text;
                     if (payload == null) text = "";
-                    else if (peerPubFinal == null || peerPubFinal.isBlank()) text = I18n.s("messenger.encrypted_waiting_key");
-                    else { try { text = E2E.decrypt(myUid, my.privateB64, peerPubFinal, payload); } catch (Exception ex) { text = I18n.s("messenger.decrypt_failed"); } }
+                    else if (peerPubFinal == null || peerPubFinal.isBlank()) text = I18n.getLocale().get("messenger.encrypted_waiting_key");
+                    else { try { text = E2E.decrypt(myUid, my.privateB64, peerPubFinal, payload); } catch (Exception ex) { text = I18n.getLocale().get("messenger.decrypt_failed"); } }
                     if (text.length() > 500) text = text.substring(0, 500);
                     rendered.add(new RenderedMsg(id, from, ts, text));
                 }
@@ -734,10 +734,10 @@ public class MessengerPanel extends JPanel {
                     boolean added = false;
                     for (RenderedMsg rm : rendered) { if (seenMsgIds.contains(rm.id)) continue; seenMsgIds.add(rm.id); appendMessageBubble(rm); added = true; }
                     if (added || scrollBottom) scrollMessagesToBottom();
-                    chatStatus.setText(I18n.s("messenger.e2ee_ready"));
+                    chatStatus.setText(I18n.getLocale().get("messenger.e2ee_ready"));
                 });
             } catch (Exception ex) {
-                SwingUtilities.invokeLater(() -> { if (peerUid.equals(selectedFriendUid)) chatStatus.setText(I18n.f("messenger.error", safeMsg(ex))); });
+                SwingUtilities.invokeLater(() -> { if (peerUid.equals(selectedFriendUid)) chatStatus.setText(I18n.getLocale().get("messenger.error", safeMsg(ex))); });
             } finally { polling.set(false); }
         }, "selfmc-load-msgs").start();
     }
@@ -750,7 +750,7 @@ public class MessengerPanel extends JPanel {
         JTextArea area = new JTextArea(rm.text); area.setEditable(false); area.setLineWrap(true); area.setWrapStyleWord(true);
         area.setOpaque(false); area.setBorder(null); area.setFont(Theme.font(13f)); area.setForeground(Theme.TEXT);
         String time = new java.text.SimpleDateFormat("HH:mm").format(new java.util.Date(rm.ts));
-        JLabel meta = Theme.label((mine ? I18n.s("messenger.me") : (selectedFriendName == null ? "" : selectedFriendName)) + " • " + time, 10f, Theme.MUTED);
+        JLabel meta = Theme.label((mine ? I18n.getLocale().get("messenger.me") : (selectedFriendName == null ? "" : selectedFriendName)) + " • " + time, 10f, Theme.MUTED);
         JPanel bubble = new JPanel(); bubble.setOpaque(true); bubble.setBackground(mine ? new Color(80, 100, 170) : Theme.CARD);
         bubble.setBorder(new EmptyBorder(8,10,8,10)); bubble.setLayout(new BoxLayout(bubble, BoxLayout.Y_AXIS));
         meta.setAlignmentX(Component.LEFT_ALIGNMENT); area.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -803,8 +803,8 @@ public class MessengerPanel extends JPanel {
         if (selectedFriendUid == null || !auth.isLoggedIn()) return;
         final String friendUid = selectedFriendUid;
         final String name = selectedFriendName == null ? selectedFriendUid : selectedFriendName;
-        String confirm = forBoth ? I18n.f("messenger.clear_for_both_confirm", name) : I18n.s("messenger.clear_for_me_confirm");
-        int ok = JOptionPane.showConfirmDialog(this, confirm, I18n.s("messenger.clear_history_title"), JOptionPane.YES_NO_OPTION);
+        String confirm = forBoth ? I18n.getLocale().get("messenger.clear_for_both_confirm", name) : I18n.getLocale().get("messenger.clear_for_me_confirm");
+        int ok = JOptionPane.showConfirmDialog(this, confirm, I18n.getLocale().get("messenger.clear_history_title"), JOptionPane.YES_NO_OPTION);
         if (ok != JOptionPane.YES_OPTION) return;
 
         final long clearTs = Long.MAX_VALUE; // hide absolutely all history
@@ -814,7 +814,7 @@ public class MessengerPanel extends JPanel {
         seenMsgIds.clear();
         messagesPanel.removeAll();
         messagesPanel.revalidate(); messagesPanel.repaint();
-        chatStatus.setText(I18n.s("messenger.history_cleared"));
+        chatStatus.setText(I18n.getLocale().get("messenger.history_cleared"));
 
         if (forBoth) {
             // Also set shared clear marker so both sides hide history
@@ -827,7 +827,7 @@ public class MessengerPanel extends JPanel {
                     payload.put("ts", System.currentTimeMillis());
                     putJson(db("/chat_clears/" + enc(chatId(myUid, friendUid))), payload, token);
                 } catch (Exception e) {
-                    SwingUtilities.invokeLater(() -> chatStatus.setText(I18n.f("messenger.error", safeMsg(e))));
+                    SwingUtilities.invokeLater(() -> chatStatus.setText(I18n.getLocale().get("messenger.error", safeMsg(e))));
                 }
             }, "selfmc-clear-chat-both").start();
         }

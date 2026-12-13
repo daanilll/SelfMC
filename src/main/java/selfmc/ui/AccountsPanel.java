@@ -28,8 +28,8 @@ public class AccountsPanel extends JPanel {
 
         JPanel header = new JPanel(new BorderLayout());
         header.setOpaque(false);
-        JLabel title = Theme.title(I18n.s("accounts.title"), 28f);
-        JLabel sub = Theme.label(I18n.s("accounts.subtitle"), 14f, Theme.MUTED);
+        JLabel title = Theme.title(I18n.getLocale().get("accounts.title"), 28f);
+        JLabel sub = Theme.label(I18n.getLocale().get("accounts.subtitle"), 14f, Theme.MUTED);
         JPanel titles = new JPanel();
         titles.setOpaque(false);
         titles.setLayout(new BoxLayout(titles, BoxLayout.Y_AXIS));
@@ -40,7 +40,7 @@ public class AccountsPanel extends JPanel {
         titles.add(sub);
         header.add(titles, BorderLayout.CENTER);
 
-        JButton addBtn = Theme.primaryButton(I18n.s("accounts.add"));
+        JButton addBtn = Theme.primaryButton(I18n.getLocale().get("accounts.add"));
         addBtn.addActionListener(e -> showAddDialog());
         JPanel btnWrap = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
         btnWrap.setOpaque(false);
@@ -76,9 +76,9 @@ public class AccountsPanel extends JPanel {
             empty.setMaximumSize(new Dimension(Integer.MAX_VALUE, 160));
             JLabel icon = Theme.label("👤", 28f, Theme.MUTED);
             icon.setAlignmentX(Component.LEFT_ALIGNMENT);
-            JLabel t = Theme.title(I18n.s("accounts.empty_title"), 18f);
+            JLabel t = Theme.title(I18n.getLocale().get("accounts.empty_title"), 18f);
             t.setAlignmentX(Component.LEFT_ALIGNMENT);
-            JLabel s = Theme.label(I18n.s("accounts.empty_text"), 14f, Theme.MUTED);
+            JLabel s = Theme.label(I18n.getLocale().get("accounts.empty_text"), 14f, Theme.MUTED);
             s.setAlignmentX(Component.LEFT_ALIGNMENT);
             empty.add(icon);
             empty.add(Box.createVerticalStrut(10));
@@ -137,7 +137,7 @@ public class AccountsPanel extends JPanel {
         JLabel name = Theme.title(a.getUsername(), 16f);
         name.setAlignmentX(Component.LEFT_ALIGNMENT);
         String details = a.getTypeLabel() + " • UUID: " + shortUuid(a.getUuid());
-        if (selected) details += "  •  " + I18n.s("accounts.active");
+        if (selected) details += "  •  " + I18n.getLocale().get("accounts.active");
         JLabel meta = Theme.label(details, 12f, selected ? new Color(180, 210, 255) : Theme.MUTED);
         meta.setAlignmentX(Component.LEFT_ALIGNMENT);
         info.add(name);
@@ -153,7 +153,7 @@ public class AccountsPanel extends JPanel {
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         actions.setOpaque(false);
         if (!selected) {
-            JButton select = Theme.secondaryButton(I18n.s("accounts.select"));
+            JButton select = Theme.secondaryButton(I18n.getLocale().get("accounts.select"));
             select.addActionListener(e -> {
                 config.selectAccount(a.getId());
                 refresh();
@@ -161,14 +161,14 @@ public class AccountsPanel extends JPanel {
             });
             actions.add(select);
         } else {
-            JLabel active = Theme.label(I18n.s("accounts.selected"), 13f, Theme.ACCENT_2);
+            JLabel active = Theme.label(I18n.getLocale().get("accounts.selected"), 13f, Theme.ACCENT_2);
             active.setBorder(new EmptyBorder(10, 10, 10, 10));
             actions.add(active);
         }
-        JButton delete = Theme.dangerButton(I18n.s("accounts.delete"));
+        JButton delete = Theme.dangerButton(I18n.getLocale().get("accounts.delete"));
         delete.addActionListener(e -> {
-            int ok = JOptionPane.showConfirmDialog(this, I18n.f("accounts.delete_confirm", a.getUsername()),
-                    I18n.s("accounts.confirm_title"), JOptionPane.YES_NO_OPTION);
+            int ok = JOptionPane.showConfirmDialog(this, I18n.getLocale().get("accounts.delete_confirm", a.getUsername()),
+                    I18n.getLocale().get("accounts.confirm_title"), JOptionPane.YES_NO_OPTION);
             if (ok == JOptionPane.YES_OPTION) {
                 String nick = a.getUsername();
                 config.removeAccount(a.getId());
@@ -203,7 +203,7 @@ public class AccountsPanel extends JPanel {
         panel.setBackground(Theme.CARD);
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.setBorder(new EmptyBorder(10, 10, 10, 10));
-        JLabel lbl = Theme.label(I18n.s("accounts.nickname_prompt"), 13f, Theme.TEXT);
+        JLabel lbl = Theme.label(I18n.getLocale().get("accounts.nickname_prompt"), 13f, Theme.TEXT);
         lbl.setAlignmentX(Component.LEFT_ALIGNMENT);
         nameField.setAlignmentX(Component.LEFT_ALIGNMENT);
         nameField.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
@@ -211,27 +211,27 @@ public class AccountsPanel extends JPanel {
         panel.add(Box.createVerticalStrut(8));
         panel.add(nameField);
 
-        int res = JOptionPane.showConfirmDialog(this, panel, I18n.s("accounts.new_title"),
+        int res = JOptionPane.showConfirmDialog(this, panel, I18n.getLocale().get("accounts.new_title"),
                 JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
         if (res == JOptionPane.OK_OPTION) {
             String name = nameField.getText() == null ? "" : nameField.getText().trim();
             if (!name.matches("[A-Za-z0-9_]{3,16}")) {
                 JOptionPane.showMessageDialog(this,
-                        I18n.s("accounts.invalid_name"),
-                        I18n.s("accounts.invalid_name_title"), JOptionPane.WARNING_MESSAGE);
+                        I18n.getLocale().get("accounts.invalid_name"),
+                        I18n.getLocale().get("accounts.invalid_name_title"), JOptionPane.WARNING_MESSAGE);
                 return;
             }
             for (Account a : config.getAccounts()) {
                 if (a.getUsername().equalsIgnoreCase(name)) {
-                    JOptionPane.showMessageDialog(this, I18n.s("accounts.duplicate"), I18n.s("accounts.duplicate_title"), JOptionPane.WARNING_MESSAGE);
+                    JOptionPane.showMessageDialog(this, I18n.getLocale().get("accounts.duplicate"), I18n.getLocale().get("accounts.duplicate_title"), JOptionPane.WARNING_MESSAGE);
                     return;
                 }
             }
             // If logged into Google, bind nickname in cloud first (enforces uniqueness + max 3)
             if (cloudSyncService != null && cloudSyncService.isAvailable()) {
                 final String nick = name;
-                JDialog busy = new JDialog(SwingUtilities.getWindowAncestor(this), I18n.s("cloud.checking_nick"), Dialog.ModalityType.APPLICATION_MODAL);
-                JLabel bl = Theme.label(I18n.s("cloud.checking_nick"), 13f, Theme.TEXT);
+                JDialog busy = new JDialog(SwingUtilities.getWindowAncestor(this), I18n.getLocale().get("cloud.checking_nick"), Dialog.ModalityType.APPLICATION_MODAL);
+                JLabel bl = Theme.label(I18n.getLocale().get("cloud.checking_nick"), 13f, Theme.TEXT);
                 bl.setBorder(new EmptyBorder(16, 20, 16, 20));
                 busy.getContentPane().add(bl);
                 busy.pack();
@@ -242,7 +242,7 @@ public class AccountsPanel extends JPanel {
                         SwingUtilities.invokeLater(() -> {
                             busy.dispose();
                             if (!r.ok) {
-                                JOptionPane.showMessageDialog(this, r.message, I18n.s("cloud.error_title"), JOptionPane.WARNING_MESSAGE);
+                                JOptionPane.showMessageDialog(this, r.message, I18n.getLocale().get("cloud.error_title"), JOptionPane.WARNING_MESSAGE);
                                 return;
                             }
                             config.addAccount(Account.offline(nick));
@@ -252,8 +252,8 @@ public class AccountsPanel extends JPanel {
                     } catch (Exception ex) {
                         SwingUtilities.invokeLater(() -> {
                             busy.dispose();
-                            JOptionPane.showMessageDialog(this, I18n.f("cloud.bind_failed", String.valueOf(ex.getMessage())),
-                                    I18n.s("cloud.error_title"), JOptionPane.WARNING_MESSAGE);
+                            JOptionPane.showMessageDialog(this, I18n.getLocale().get("cloud.bind_failed", String.valueOf(ex.getMessage())),
+                                    I18n.getLocale().get("cloud.error_title"), JOptionPane.WARNING_MESSAGE);
                         });
                     }
                 }, "selfmc-cloud-bind").start();

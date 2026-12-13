@@ -1,7 +1,7 @@
 package selfmc;
 
-import selfmc.model.AppConfig;
 import selfmc.i18n.I18n;
+import selfmc.model.AppConfig;
 import selfmc.ui.MainFrame;
 import selfmc.ui.Theme;
 import selfmc.util.FileUtil;
@@ -54,7 +54,7 @@ public class Main {
 
         SwingUtilities.invokeLater(() -> {
             AppConfig config = AppConfig.load();
-            I18n.setCurrentById(config.getLanguage());
+            I18n.setLocaleById(config.getLanguage());
             Theme.applyProfile(Theme.getProfile(config.getThemeId()));
             applyUiDefaults();
             MainFrame frame = new MainFrame(config);

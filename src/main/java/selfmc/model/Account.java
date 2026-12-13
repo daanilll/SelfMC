@@ -44,7 +44,7 @@ public class Account {
     public void setAccessToken(String accessToken) { this.accessToken = accessToken; }
 
     public String getTypeLabel() {
-        return type == Type.MICROSOFT ? "Microsoft" : I18n.s("accounts.offline");
+        return type == Type.MICROSOFT ? "Microsoft" : I18n.getLocale().get("accounts.offline");
     }
 
     public Map<String, Object> toMap() {

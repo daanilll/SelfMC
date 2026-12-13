@@ -1,5 +1,6 @@
 package selfmc.service;
 
+import selfmc.i18n.I18n;
 import selfmc.util.Json;
 import selfmc.util.OsUtil;
 
@@ -46,7 +47,7 @@ public class UpdateService {
             Object root = Json.parse(json);
             List<Object> arr = Json.arr(root);
             if (arr == null) {
-                r.error = selfmc.i18n.I18n.s("svc.github_parse_error");
+                r.error = I18n.getLocale().get("svc.github_parse_error");
                 return r;
             }
             for (Object o : arr) {

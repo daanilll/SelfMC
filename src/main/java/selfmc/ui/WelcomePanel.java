@@ -19,31 +19,31 @@ public class WelcomePanel extends JPanel {
 
         content.add(buildHero());
         content.add(Box.createVerticalStrut(24));
-        content.add(sectionTitle(I18n.s("welcome.what_title")));
+        content.add(sectionTitle(I18n.getLocale().get("welcome.what_title")));
         content.add(Box.createVerticalStrut(10));
-        content.add(infoCard(I18n.s("welcome.what_text"), Theme.ACCENT));
+        content.add(infoCard(I18n.getLocale().get("welcome.what_text"), Theme.ACCENT));
 
         content.add(Box.createVerticalStrut(22));
-        content.add(sectionTitle(I18n.s("welcome.how_title")));
+        content.add(sectionTitle(I18n.getLocale().get("welcome.how_title")));
         content.add(Box.createVerticalStrut(10));
 
-        content.add(stepCard("1", I18n.s("welcome.step1_title"), I18n.s("welcome.step1_text"), new Color(0x7C, 0x6C, 0xF0)));
+        content.add(stepCard("1", I18n.getLocale().get("welcome.step1_title"), I18n.getLocale().get("welcome.step1_text"), new Color(0x7C, 0x6C, 0xF0)));
         content.add(Box.createVerticalStrut(10));
-        content.add(stepCard("2", I18n.s("welcome.step2_title"), I18n.s("welcome.step2_text"), new Color(0x4F, 0xD6, 0xA3)));
+        content.add(stepCard("2", I18n.getLocale().get("welcome.step2_title"), I18n.getLocale().get("welcome.step2_text"), new Color(0x4F, 0xD6, 0xA3)));
         content.add(Box.createVerticalStrut(10));
-        content.add(stepCard("3", I18n.s("welcome.step3_title"), I18n.s("welcome.step3_text"), new Color(0x6B, 0xA8, 0xFF)));
+        content.add(stepCard("3", I18n.getLocale().get("welcome.step3_title"), I18n.getLocale().get("welcome.step3_text"), new Color(0x6B, 0xA8, 0xFF)));
         content.add(Box.createVerticalStrut(10));
-        content.add(stepCard("4", I18n.s("welcome.step4_title"), I18n.s("welcome.step4_text"), new Color(0xF0, 0xB8, 0x6C)));
+        content.add(stepCard("4", I18n.getLocale().get("welcome.step4_title"), I18n.getLocale().get("welcome.step4_text"), new Color(0xF0, 0xB8, 0x6C)));
 
         content.add(Box.createVerticalStrut(22));
-        content.add(sectionTitle(I18n.s("welcome.tips_title")));
+        content.add(sectionTitle(I18n.getLocale().get("welcome.tips_title")));
         content.add(Box.createVerticalStrut(10));
-        content.add(infoCard(I18n.s("welcome.tips_text"), Theme.ACCENT_2));
+        content.add(infoCard(I18n.getLocale().get("welcome.tips_text"), Theme.ACCENT_2));
 
         content.add(Box.createVerticalStrut(24));
         JPanel hint = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         hint.setOpaque(false);
-        JLabel hintLabel = Theme.label(I18n.s("welcome.footer_tip"), 13f, Theme.MUTED);
+        JLabel hintLabel = Theme.label(I18n.getLocale().get("welcome.footer_tip"), 13f, Theme.MUTED);
         hint.add(hintLabel);
         hint.setAlignmentX(Component.LEFT_ALIGNMENT);
         content.add(hint);
@@ -89,12 +89,12 @@ public class WelcomePanel extends JPanel {
         title.setForeground(Color.WHITE);
         title.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JLabel subtitle = new JLabel(I18n.s("welcome.brand_sub"));
+        JLabel subtitle = new JLabel(I18n.getLocale().get("welcome.brand_sub"));
         subtitle.setFont(Theme.font(20f));
         subtitle.setForeground(new Color(220, 230, 255));
         subtitle.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JLabel desc = new JLabel(I18n.s("welcome.brand_sub2"));
+        JLabel desc = new JLabel(I18n.getLocale().get("welcome.brand_sub2"));
         desc.setFont(Theme.font(14f));
         desc.setForeground(new Color(190, 210, 210));
         desc.setAlignmentX(Component.LEFT_ALIGNMENT);
